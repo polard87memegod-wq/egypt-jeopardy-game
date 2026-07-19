@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>埃及大冒险・翻牌搶答</title>
+<style>
+  :root{
+    --sand:#F5ECD7;
+    --gold:#E0A82E;
+    --gold-dark:#B4820F;
+    --navy:#16294D;
+    --terracotta:#C25B3E;
+    --gray:#9B9B8E;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;
+    background-color:var(--sand);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' opacity='0.09'%3E%3Ccircle cx='20' cy='14' r='8' stroke='rgb(22,41,77)' stroke-width='4'/%3E%3Cline x1='20' y1='22' x2='20' y2='55' stroke='rgb(22,41,77)' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='6' y1='34' x2='34' y2='34' stroke='rgb(22,41,77)' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M100,30 Q120,17 140,30 Q120,43 100,30 Z' stroke='rgb(22,41,77)' stroke-width='3'/%3E%3Ccircle cx='121' cy='30' r='5' fill='rgb(22,41,77)'/%3E%3Cpath d='M103,22 Q120,12 138,22' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M112,36 q9,10 4,16' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='122' r='9' fill='rgb(22,41,77)'/%3E%3Cline x1='30' y1='108' x2='30' y2='100' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='42' y1='113' x2='48' y2='107' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='47' y1='122' x2='55' y2='122' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='42' y1='131' x2='48' y2='137' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='18' y1='131' x2='12' y2='137' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='13' y1='122' x2='5' y2='122' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='18' y1='113' x2='12' y2='107' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M100,118 q8,-10 16,0 q8,10 16,0' stroke='rgb(22,41,77)' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M100,132 q8,-10 16,0 q8,10 16,0' stroke='rgb(22,41,77)' stroke-width='4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:repeat;
+    color:var(--navy);
+    font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+    min-height:100vh;
+  }
+
+  /* ---------- Q版埃及裝飾 ---------- */
+  .frieze{
+    height:26px;
+    background-color:var(--gold);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'%3E%3Ccircle cx='20' cy='11' r='6' fill='none' stroke='rgb(22,41,77)' stroke-width='3'/%3E%3Cline x1='20' y1='17' x2='20' y2='32' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='11' y1='23' x2='29' y2='23' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='75' cy='20' r='7' fill='rgb(22,41,77)'/%3E%3Cline x1='75' y1='9' x2='75' y2='3' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='86' y1='12' x2='91' y2='7' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='90' y1='20' x2='97' y2='20' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='86' y1='28' x2='91' y2='33' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='64' y1='28' x2='59' y2='33' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='60' y1='20' x2='53' y2='20' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='64' y1='12' x2='59' y2='7' stroke='rgb(22,41,77)' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:repeat-x;
+    background-size:90px 26px;
+    background-position:center;
+    border-top:2px solid var(--navy);
+    border-bottom:2px solid var(--navy);
+  }
+
+  #bg-decor{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+  }
+  #bg-decor svg{
+    position:absolute;
+    filter:drop-shadow(0 4px 3px rgba(0,0,0,.18));
+  }
+  #bg-decor .d-camel{ left:-10px; bottom:-6px; width:170px; height:170px; }
+  #bg-decor .d-pyramid{ right:-14px; bottom:-10px; width:190px; height:190px; }
+  #bg-decor .d-sphinx{ right:0px; top:0px; width:130px; height:130px; opacity:.9; }
+  #bg-decor .d-palm{ left:6px; top:0px; width:120px; height:120px; }
+  @media (max-width:1100px){
+    #bg-decor{ display:none; }
+  }
+
+  .icon-strip{
+    display:flex;
+    gap:18px;
+    justify-content:center;
+    margin:6px 0 18px;
+  }
+  .icon-strip svg{ width:46px; height:46px; }
+  h1,h2,h3,.serif{
+    font-family:"Noto Serif TC","DFKai-SB","Georgia",serif;
+  }
+  button{
+    font-family:inherit;
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+  }
+  button:disabled{cursor:not-allowed;opacity:.5;}
+
+  /* ---------- top bar ---------- */
+  #topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    background:var(--navy);
+    color:var(--sand);
+    padding:14px 24px;
+  }
+  #topbar h1{
+    margin:0;
+    font-size:28px;
+    color:var(--gold);
+    letter-spacing:2px;
+  }
+  #topbar .actions{display:flex;gap:10px;flex-wrap:wrap;}
+  #topbar .actions button{
+    padding:10px 16px;
+    font-size:15px;
+    font-weight:bold;
+    background:var(--gold);
+    color:var(--navy);
+  }
+  #topbar .actions button.danger{background:var(--terracotta);color:#fff;}
+  #topbar .actions button:hover{filter:brightness(1.08);}
+
+  /* ---------- teams score bar ---------- */
+  #scorebar{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    padding:14px 24px;
+    background:#fffaf0;
+    border-bottom:3px solid var(--gold);
+  }
+  .team-card{
+    flex:1;
+    min-width:180px;
+    background:#fff;
+    border:3px solid var(--gold-dark);
+    border-radius:14px;
+    padding:10px 14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 3px 0 rgba(0,0,0,.08);
+  }
+  .team-card .name{
+    font-weight:bold;
+    font-size:20px;
+    color:var(--navy);
+  }
+  .team-card .score{
+    font-size:32px;
+    font-weight:bold;
+    color:var(--terracotta);
+    min-width:60px;
+    text-align:center;
+  }
+  .team-card .btns{display:flex;gap:6px;}
+  .team-card .btns button{
+    width:34px;height:34px;
+    font-size:20px;
+    font-weight:bold;
+    background:var(--navy);
+    color:var(--sand);
+  }
+  .team-card .btns button.minus{background:var(--terracotta);}
+  .team-card.turn{
+    outline:4px solid var(--gold);
+    outline-offset:2px;
+  }
+  .team-card .turn-badge{
+    font-size:12px;
+    background:var(--gold);
+    color:var(--navy);
+    padding:2px 8px;
+    border-radius:8px;
+    margin-left:8px;
+    font-weight:bold;
+    visibility:hidden;
+  }
+  .team-card.turn .turn-badge{visibility:visible;}
+
+  /* ---------- board ---------- */
+  #board-wrap{padding:20px 24px 40px;}
+  #board{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:10px;
+    max-width:1400px;
+    margin:0 auto;
+  }
+  .cat-header{
+    background:var(--navy);
+    color:var(--gold);
+    font-family:"Noto Serif TC",serif;
+    font-size:20px;
+    font-weight:bold;
+    text-align:center;
+    padding:16px 8px;
+    border-radius:10px;
+    min-height:64px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .cell-wrap{perspective:800px;}
+  .cell{
+    position:relative;
+    height:110px;
+    border-radius:12px;
+    transition:transform .5s;
+    transform-style:preserve-3d;
+  }
+  .cell.flipped{transform:rotateY(180deg);}
+  .cell-face{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:12px;
+    backface-visibility:hidden;
+    font-weight:bold;
+  }
+  .cell-front{
+    background:linear-gradient(155deg,#F3CA6A,var(--gold) 60%,var(--gold-dark));
+    color:var(--navy);
+    font-size:44px;
+    font-family:"Noto Serif TC",serif;
+    box-shadow:0 4px 0 var(--gold-dark), inset 0 0 0 3px rgba(255,255,255,.35);
+    border:none;
+  }
+  .cell-front:hover{filter:brightness(1.06);}
+  .cell-front .boss-icon{
+    position:absolute;
+    top:6px;right:10px;
+    font-size:20px;
+  }
+  .cell-back{
+    background:#c9c9bd;
+    color:#7a7a6e;
+    font-size:16px;
+    transform:rotateY(180deg);
+  }
+  .cell.used .cell-front{
+    background:#c9c9bd;
+    color:#8a8a7e;
+    box-shadow:none;
+    cursor:not-allowed;
+  }
+  .cell.used{transform:none;}
+  .cell.used .cell-front::after{
+    content:"已使用";
+    position:absolute;
+    font-size:14px;
+    bottom:8px;
+  }
+  .cell.cursed-mark .cell-front::before{
+    content:"☠";
+    position:absolute;
+    top:6px;left:10px;
+    font-size:16px;
+    opacity:.55;
+  }
+
+  /* ---------- modal ---------- */
+  .overlay{
+    position:fixed;inset:0;
+    background:rgba(10,15,30,.65);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    padding:20px;
+  }
+  .hidden{display:none !important;}
+  .modal{
+    background:var(--sand);
+    border-radius:20px;
+    max-width:820px;
+    width:100%;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:32px 36px;
+    border:6px solid var(--gold);
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+    animation:pop .25s ease-out;
+  }
+  @keyframes pop{
+    from{transform:scale(.85);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+  }
+  .q-badge{
+    display:inline-block;
+    background:var(--navy);
+    color:var(--gold);
+    padding:6px 16px;
+    border-radius:20px;
+    font-size:16px;
+    font-weight:bold;
+    margin-bottom:10px;
+  }
+  .q-badge.open{background:var(--terracotta);}
+  .q-badge.boss{background:#7a1f1f;}
+  .q-cat{font-size:18px;color:var(--navy);opacity:.7;margin-bottom:4px;}
+  .q-text{
+    font-size:30px;
+    line-height:1.5;
+    font-weight:bold;
+    color:var(--navy);
+    margin:16px 0;
+  }
+  .q-score{
+    font-size:22px;
+    color:var(--terracotta);
+    font-weight:bold;
+  }
+  .answer-box{
+    margin-top:20px;
+    background:#fff;
+    border:3px dashed var(--gold-dark);
+    border-radius:14px;
+    padding:18px;
+    min-height:60px;
+  }
+  .answer-box .ans-text{
+    font-size:24px;
+    color:var(--navy);
+    font-weight:bold;
+  }
+  .show-ans-btn{
+    padding:12px 20px;
+    background:var(--navy);
+    color:var(--gold);
+    font-size:16px;
+    font-weight:bold;
+  }
+  .modal-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:24px;
+  }
+  .close-btn{
+    padding:12px 28px;
+    background:var(--terracotta);
+    color:#fff;
+    font-size:16px;
+    font-weight:bold;
+  }
+  .curse-banner{
+    background:#7a1f1f;
+    color:#fff;
+    padding:14px;
+    border-radius:12px;
+    font-size:20px;
+    font-weight:bold;
+    text-align:center;
+    margin-bottom:16px;
+    animation:shake .4s;
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    20%{transform:translateX(-6px);}
+    40%{transform:translateX(6px);}
+    60%{transform:translateX(-4px);}
+    80%{transform:translateX(4px);}
+  }
+
+  /* ---------- setup screen ---------- */
+  #setup{
+    max-width:720px;
+    margin:60px auto;
+    background:#fff;
+    border:6px solid var(--gold);
+    border-radius:20px;
+    padding:36px 40px;
+  }
+  #setup h2{font-size:30px;color:var(--navy);margin-top:0;}
+  #setup label{font-weight:bold;font-size:18px;}
+  .team-count-row{display:flex;gap:12px;margin:14px 0 24px;}
+  .team-count-row button{
+    flex:1;
+    padding:16px;
+    font-size:20px;
+    font-weight:bold;
+    background:#fff;
+    border:3px solid var(--gold-dark);
+    color:var(--navy);
+  }
+  .team-count-row button.selected{
+    background:var(--gold);
+  }
+  #start-btn{
+    width:100%;
+    padding:18px;
+    font-size:22px;
+    font-weight:bold;
+    background:var(--navy);
+    color:var(--gold);
+  }
+  #start-btn:hover{filter:brightness(1.15);}
+
+  /* ---------- rules / end modal shared ---------- */
+  .plain-modal{
+    background:var(--sand);
+    border-radius:20px;
+    max-width:640px;
+    width:100%;
+    max-height:85vh;
+    overflow-y:auto;
+    padding:32px 36px;
+    border:6px solid var(--gold);
+  }
+  .plain-modal h2{margin-top:0;color:var(--navy);}
+  .plain-modal ul{font-size:17px;line-height:1.8;}
+  .plain-modal .close-btn{margin-top:10px;}
+
+  #end-title{
+    font-size:36px;
+    text-align:center;
+    color:var(--terracotta);
+    margin-bottom:6px;
+  }
+  #end-list{list-style:none;padding:0;font-size:22px;}
+  #end-list li{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 14px;
+    border-bottom:2px solid var(--gold-dark);
+  }
+  #end-list li.winner{
+    background:var(--gold);
+    border-radius:10px;
+    font-weight:bold;
+  }
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="ico-camel" viewBox="0 0 140 140">
+    <path d="M30,80 q-14,4 -10,16" stroke="#C25B3E" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <ellipse cx="65" cy="95" rx="38" ry="26" fill="#C25B3E"/>
+    <ellipse cx="55" cy="62" rx="20" ry="18" fill="#C25B3E"/>
+    <rect x="35" y="112" width="10" height="20" rx="5" fill="#8A4530"/>
+    <rect x="55" y="115" width="10" height="20" rx="5" fill="#8A4530"/>
+    <rect x="75" y="115" width="10" height="20" rx="5" fill="#8A4530"/>
+    <rect x="95" y="112" width="10" height="20" rx="5" fill="#8A4530"/>
+    <path d="M95,75 Q118,50 120,35" stroke="#C25B3E" stroke-width="20" fill="none" stroke-linecap="round"/>
+    <circle cx="122" cy="30" r="17" fill="#C25B3E"/>
+    <ellipse cx="132" cy="17" rx="6" ry="9" fill="#C25B3E"/>
+    <circle cx="127" cy="27" r="4" fill="#16294D"/>
+    <circle cx="128.5" cy="25.5" r="1.3" fill="#fff"/>
+    <path d="M119,36 q6,4 12,0" stroke="#16294D" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ico-pyramid" viewBox="0 0 140 140">
+    <circle cx="105" cy="26" r="14" fill="#E0A82E"/>
+    <g stroke="#E0A82E" stroke-width="4" stroke-linecap="round">
+      <line x1="105" y1="8" x2="105" y2="0"/>
+      <line x1="120" y1="12" x2="126" y2="6"/>
+      <line x1="124" y1="26" x2="132" y2="26"/>
+      <line x1="120" y1="40" x2="126" y2="46"/>
+      <line x1="90" y1="40" x2="84" y2="46"/>
+      <line x1="86" y1="26" x2="78" y2="26"/>
+      <line x1="90" y1="12" x2="84" y2="6"/>
+    </g>
+    <path d="M20,120 L70,25 L120,120 Z" fill="#E0A82E" stroke="#16294D" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M70,25 L120,120 L70,120 Z" fill="#B4820F" opacity="0.55"/>
+    <line x1="35" y1="80" x2="105" y2="80" stroke="#16294D" stroke-width="2" opacity="0.35"/>
+    <line x1="28" y1="100" x2="112" y2="100" stroke="#16294D" stroke-width="2" opacity="0.35"/>
+    <circle cx="52" cy="92" r="5" fill="#16294D"/>
+    <circle cx="72" cy="92" r="5" fill="#16294D"/>
+    <path d="M55,105 Q65,113 75,105" stroke="#16294D" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ico-sphinx" viewBox="0 0 140 140">
+    <ellipse cx="70" cy="105" rx="55" ry="24" fill="#E0A82E"/>
+    <rect x="25" y="95" width="16" height="26" rx="8" fill="#E0A82E"/>
+    <rect x="55" y="100" width="16" height="24" rx="8" fill="#E0A82E"/>
+    <path d="M44,45 Q40,80 55,95 L60,70 Z" fill="#16294D"/>
+    <path d="M96,45 Q100,80 85,95 L80,70 Z" fill="#16294D"/>
+    <circle cx="70" cy="55" r="26" fill="#E0A82E"/>
+    <rect x="48" y="34" width="44" height="10" rx="5" fill="#16294D"/>
+    <circle cx="60" cy="55" r="7" fill="#fff"/>
+    <circle cx="80" cy="55" r="7" fill="#fff"/>
+    <circle cx="61" cy="56" r="3.5" fill="#16294D"/>
+    <circle cx="81" cy="56" r="3.5" fill="#16294D"/>
+    <path d="M62,70 Q70,76 78,70" stroke="#16294D" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ico-palm" viewBox="0 0 140 140">
+    <path d="M70,130 Q65,80 75,45" stroke="#8A5A34" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <g fill="#7C8F4A">
+      <path d="M75,45 Q40,35 20,55 Q45,50 75,55 Z"/>
+      <path d="M75,45 Q45,20 25,15 Q55,30 75,55 Z"/>
+      <path d="M75,45 Q75,10 70,0 Q80,20 78,55 Z"/>
+      <path d="M75,45 Q105,20 125,15 Q95,30 75,55 Z"/>
+      <path d="M75,45 Q110,35 130,55 Q105,50 75,55 Z"/>
+    </g>
+    <circle cx="65" cy="58" r="5" fill="#8A5A34"/>
+    <circle cx="78" cy="60" r="5" fill="#8A5A34"/>
+    <circle cx="72" cy="65" r="5" fill="#8A5A34"/>
+  </symbol>
+</svg>
+
+<div id="bg-decor">
+  <svg class="d-palm"><use href="#ico-palm"/></svg>
+  <svg class="d-sphinx"><use href="#ico-sphinx"/></svg>
+  <svg class="d-camel"><use href="#ico-camel"/></svg>
+  <svg class="d-pyramid"><use href="#ico-pyramid"/></svg>
+</div>
+
+<!-- ===================== SETUP SCREEN ===================== -->
+<div id="setup">
+  <h2 class="serif">🏺 埃及大冒險・設定遊戲</h2>
+  <div class="icon-strip">
+    <svg><use href="#ico-camel"/></svg>
+    <svg><use href="#ico-pyramid"/></svg>
+    <svg><use href="#ico-sphinx"/></svg>
+    <svg><use href="#ico-palm"/></svg>
+  </div>
+  <label>組數（2～4 組）</label>
+  <div class="team-count-row" id="team-count-row"></div>
+
+  <p style="font-size:14px;color:#7a7a6e;">遊戲開始時會隨機在板上藏 1～2 格「法老的詛咒」，翻到會扣 2 分。</p>
+
+  <button id="start-btn">開始遊戲</button>
+</div>
+
+<!-- ===================== GAME SCREEN ===================== -->
+<div id="game" class="hidden">
+  <div id="topbar">
+    <h1 class="serif">🏺 埃及大冒險・翻牌搶答</h1>
+    <div class="actions">
+      <button id="rules-btn">規則說明</button>
+      <button id="end-btn">結束遊戲</button>
+      <button id="restart-btn" class="danger">重新開始</button>
+    </div>
+  </div>
+  <div class="frieze"></div>
+  <div id="scorebar"></div>
+  <div id="board-wrap">
+    <div id="board"></div>
+  </div>
+</div>
+
+<!-- ===================== QUESTION MODAL ===================== -->
+<div id="q-overlay" class="overlay hidden">
+  <div class="modal">
+    <div id="curse-banner-slot"></div>
+    <div class="q-cat" id="q-cat"></div>
+    <span class="q-badge" id="q-badge"></span>
+    <span class="q-score" id="q-score" style="float:right;"></span>
+    <div class="q-text" id="q-text"></div>
+
+    <div class="answer-box">
+      <button class="show-ans-btn" id="show-ans-btn">顯示答案</button>
+      <div class="ans-text hidden" id="ans-text"></div>
+    </div>
+
+    <div class="modal-bottom">
+      <span></span>
+      <button class="close-btn" id="close-modal-btn">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== RULES MODAL ===================== -->
+<div id="rules-overlay" class="overlay hidden">
+  <div class="plain-modal">
+    <h2 class="serif">📜 遊戲規則</h2>
+    <ul>
+      <li>全班分成 2～4 組，輪流選一個格子（欄位＋分數），老師念出題目。</li>
+      <li>該組討論後回答，答對得該格分數。</li>
+      <li>「拼字複習」題必須把整個英文單字一個字母一個字母拼對才算。</li>
+      <li>「聊聊埃及」與標示「開放」的題目：只要學生有開口回答就給分，不糾正對錯。</li>
+      <li>一般題答錯時，其他組可搶答，答對得該題一半分數（老師手動 +／−）。</li>
+      <li>5 分的「開口說」是魔王題 🔥。</li>
+      <li>用過的格子不能再選，25 格用完後總分最高組獲勝。</li>
+    </ul>
+    <button class="close-btn" id="close-rules-btn">關閉</button>
+  </div>
+</div>
+
+<!-- ===================== END MODAL ===================== -->
+<div id="end-overlay" class="overlay hidden">
+  <div class="plain-modal">
+    <div id="end-title" class="serif">🏆 遊戲結束</div>
+    <ul id="end-list"></ul>
+    <button class="close-btn" id="close-end-btn">關閉</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CATEGORIES = [
+    { name:"拼字複習", questions:[
+      {score:1,type:"normal",text:"請拼出「沙子」的英文單字",answer:"S-A-N-D"},
+      {score:2,type:"normal",text:"請拼出「駱駝」的英文單字",answer:"C-A-M-E-L"},
+      {score:3,type:"normal",text:"請拼出「木乃伊」的英文單字",answer:"M-U-M-M-Y"},
+      {score:4,type:"normal",text:"請拼出「金字塔」的英文單字",answer:"P-Y-R-A-M-I-D"},
+      {score:5,type:"normal",text:"請拼出「獅身人面像」的英文單字",answer:"S-P-H-I-N-X"}
+    ]},
+    { name:"這是什麼", questions:[
+      {score:1,type:"normal",text:"It is hot and dry. It has a lot of sand.",answer:"desert 沙漠"},
+      {score:2,type:"normal",text:"It walks on the sand and can carry people.",answer:"camel 駱駝"},
+      {score:3,type:"normal",text:"He is the king of Egypt. He has a lot of gold.",answer:"pharaoh 法老"},
+      {score:4,type:"normal",text:"It is a body from a long, long time ago.",answer:"mummy 木乃伊"},
+      {score:5,type:"normal",text:"It has the head of a person and the body of a lion.",answer:"sphinx 獅身人面像"}
+    ]},
+    { name:"埃及小知識", questions:[
+      {score:1,type:"normal",text:"埃及在哪一洲？",answer:"Africa 非洲"},
+      {score:2,type:"normal",text:"埃及最有名的大三角形建築是什麼？",answer:"pyramid 金字塔"},
+      {score:3,type:"normal",text:"流過埃及的那條大河叫什麼？",answer:"the Nile 尼羅河"},
+      {score:4,type:"open",text:"說出一個在埃及會看到的東西（英文）",answer:"合理即給分：camel／pyramid／sphinx…"},
+      {score:5,type:"open",text:"金字塔是做什麼用的？（中英文皆可）",answer:"合理即給分：幫法老蓋的、放木乃伊的地方…"}
+    ]},
+    { name:"聊聊埃及", questions:[
+      {score:1,type:"open",text:"你想不想去埃及？為什麼？（中英文皆可）",answer:"有回答就給分"},
+      {score:2,type:"open",text:"埃及的東西裡你最喜歡哪一個？",answer:"有回答就給分"},
+      {score:3,type:"open",text:"說出一個你知道的埃及單字，並說中文意思",answer:"講得出一個就給分"},
+      {score:4,type:"open",text:"如果你去埃及，你想做什麼？用英文說（提示 I want to ___.）",answer:"講得出一句就給分"},
+      {score:5,type:"open",text:"你覺得埃及是一個怎樣的地方？說 1～2 句你的想法",answer:"有想法就給分"}
+    ]},
+    { name:"開口說", questions:[
+      {score:1,type:"normal",text:"跟老師念一次：I see a camel.",answer:"有念出來就給分"},
+      {score:2,type:"normal",text:"用 I want to see ___. 造一句跟埃及有關的句子",answer:"例：I want to see the pyramids."},
+      {score:3,type:"normal",text:"做出 walk like an Egyptian 的動作，並說出這句話",answer:"有做動作＋說出句子"},
+      {score:4,type:"normal",text:"用一個英文形容詞形容金字塔",answer:"例：big／old／tall…"},
+      {score:5,type:"boss",text:"用英文說 2～3 句話介紹埃及，至少用到 2 個學過的單字",answer:"例：Egypt is very old. I can see a big pyramid and a camel."}
+    ]}
+  ];
+
+  var TYPE_LABEL = { normal:"一般題", open:"開放題", boss:"魔王題🔥" };
+
+  var state = {
+    teamCount: 3,
+    scores: [],
+    used: {},      // key "c-r" -> true
+    cursed: {},    // key "c-r" -> true
+    turn: 0,
+    current: null  // {c, r}
+  };
+
+  // ---------- audio ----------
+  var audioCtx = null;
+  function beep(freq, dur, type){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    }catch(e){}
+  }
+  function playFlip(){ beep(660,0.12); setTimeout(function(){beep(880,0.12);},90); }
+  function playCurse(){ beep(220,0.25,"sawtooth"); setTimeout(function(){beep(160,0.35,"sawtooth");},150); }
+
+  // ---------- setup screen ----------
+  var teamCountRow = document.getElementById("team-count-row");
+  [2,3,4].forEach(function(n){
+    var b = document.createElement("button");
+    b.textContent = n + " 組";
+    b.dataset.n = n;
+    if(n === 3) b.classList.add("selected");
+    b.addEventListener("click", function(){
+      state.teamCount = n;
+      Array.prototype.forEach.call(teamCountRow.children, function(el){ el.classList.remove("selected"); });
+      b.classList.add("selected");
+    });
+    teamCountRow.appendChild(b);
+  });
+
+  function pickRandomCursedCells(){
+    var allKeys = [];
+    for(var c=0;c<CATEGORIES.length;c++){
+      for(var r=0;r<5;r++) allKeys.push(c + "-" + r);
+    }
+    var count = Math.random() < 0.5 ? 1 : 2;
+    var picked = {};
+    while(Object.keys(picked).length < count){
+      var key = allKeys[Math.floor(Math.random() * allKeys.length)];
+      picked[key] = true;
+    }
+    return picked;
+  }
+
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.scores = [];
+    for(var i=0;i<state.teamCount;i++) state.scores.push(0);
+    state.used = {};
+    state.cursed = pickRandomCursedCells();
+    state.turn = 0;
+    document.getElementById("setup").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+    renderScorebar();
+    renderBoard();
+  });
+
+  // ---------- scorebar ----------
+  function renderScorebar(){
+    var bar = document.getElementById("scorebar");
+    bar.innerHTML = "";
+    for(var i=0;i<state.teamCount;i++){
+      (function(i){
+        var card = document.createElement("div");
+        card.className = "team-card" + (state.turn === i ? " turn" : "");
+        card.innerHTML =
+          '<div><span class="name">第 ' + (i+1) + ' 組</span><span class="turn-badge">輪到本組</span></div>' +
+          '<div class="score">' + state.scores[i] + '</div>' +
+          '<div class="btns"><button class="minus" data-i="' + i + '" data-d="-1">－</button>' +
+          '<button data-i="' + i + '" data-d="1">＋</button></div>';
+        bar.appendChild(card);
+      })(i);
+    }
+    Array.prototype.forEach.call(bar.querySelectorAll("button[data-d]"), function(btn){
+      btn.addEventListener("click", function(){
+        var i = parseInt(btn.dataset.i,10);
+        var d = parseInt(btn.dataset.d,10);
+        state.scores[i] += d;
+        renderScorebar();
+      });
+    });
+  }
+
+  // ---------- board ----------
+  function cellKey(c,r){ return c + "-" + r; }
+
+  function renderBoard(){
+    var board = document.getElementById("board");
+    board.innerHTML = "";
+    CATEGORIES.forEach(function(cat){
+      var h = document.createElement("div");
+      h.className = "cat-header";
+      h.textContent = cat.name;
+      board.appendChild(h);
+    });
+    for(var r=0;r<5;r++){
+      for(var c=0;c<5;c++){
+        (function(c,r){
+          var q = CATEGORIES[c].questions[r];
+          var key = cellKey(c,r);
+          var used = !!state.used[key];
+          var wrap = document.createElement("div");
+          wrap.className = "cell-wrap";
+          var cell = document.createElement("div");
+          cell.className = "cell" + (used ? " used" : "") + (used && state.cursed[key] ? " cursed-mark" : "");
+          var front = document.createElement("button");
+          front.className = "cell-face cell-front";
+          front.disabled = used;
+          front.innerHTML = q.score + (q.type === "boss" ? '<span class="boss-icon">🔥</span>' : "");
+          front.addEventListener("click", function(){ openQuestion(c,r); });
+          var back = document.createElement("div");
+          back.className = "cell-face cell-back";
+          back.textContent = "已使用";
+          cell.appendChild(front);
+          cell.appendChild(back);
+          wrap.appendChild(cell);
+          board.appendChild(wrap);
+        })(c,r);
+      }
+    }
+  }
+
+  // ---------- question modal ----------
+  var qOverlay = document.getElementById("q-overlay");
+
+  function openQuestion(c,r){
+    var key = cellKey(c,r);
+    if(state.used[key]) return;
+    var cat = CATEGORIES[c];
+    var q = cat.questions[r];
+    state.current = {c:c, r:r, key:key};
+
+    playFlip();
+
+    document.getElementById("q-cat").textContent = cat.name;
+    var badge = document.getElementById("q-badge");
+    badge.textContent = TYPE_LABEL[q.type] + "・" + q.score + " 分";
+    badge.className = "q-badge" + (q.type === "open" ? " open" : "") + (q.type === "boss" ? " boss" : "");
+    document.getElementById("q-score").textContent = "";
+    document.getElementById("q-text").textContent = q.text;
+    document.getElementById("ans-text").textContent = q.answer;
+    document.getElementById("ans-text").classList.add("hidden");
+    document.getElementById("show-ans-btn").classList.remove("hidden");
+
+    var curseSlot = document.getElementById("curse-banner-slot");
+    curseSlot.innerHTML = "";
+    if(state.cursed[key]){
+      state.scores[state.turn] -= 2;
+      curseSlot.innerHTML = '<div class="curse-banner">☠️ 法老的詛咒！第 ' + (state.turn+1) + ' 組扣 2 分！ ☠️</div>';
+      playCurse();
+      renderScorebar();
+    }
+
+    qOverlay.classList.remove("hidden");
+  }
+
+  document.getElementById("show-ans-btn").addEventListener("click", function(){
+    document.getElementById("ans-text").classList.remove("hidden");
+    this.classList.add("hidden");
+  });
+
+  document.getElementById("close-modal-btn").addEventListener("click", function(){
+    if(state.current){
+      state.used[state.current.key] = true;
+      state.turn = (state.turn + 1) % state.teamCount;
+    }
+    state.current = null;
+    qOverlay.classList.add("hidden");
+    renderBoard();
+    renderScorebar();
+    checkAllUsed();
+  });
+
+  function checkAllUsed(){
+    var total = 25;
+    var count = Object.keys(state.used).length;
+    if(count >= total){
+      showEnd();
+    }
+  }
+
+  // ---------- rules modal ----------
+  document.getElementById("rules-btn").addEventListener("click", function(){
+    document.getElementById("rules-overlay").classList.remove("hidden");
+  });
+  document.getElementById("close-rules-btn").addEventListener("click", function(){
+    document.getElementById("rules-overlay").classList.add("hidden");
+  });
+
+  // ---------- end modal ----------
+  function showEnd(){
+    var list = document.getElementById("end-list");
+    list.innerHTML = "";
+    var maxScore = Math.max.apply(null, state.scores);
+    var order = state.scores.map(function(s,i){return {i:i,s:s};}).sort(function(a,b){return b.s-a.s;});
+    order.forEach(function(item){
+      var li = document.createElement("li");
+      if(item.s === maxScore) li.className = "winner";
+      li.innerHTML = "<span>第 " + (item.i+1) + " 組</span><span>" + item.s + " 分</span>";
+      list.appendChild(li);
+    });
+    var winners = state.scores.filter(function(s){return s===maxScore;}).length;
+    document.getElementById("end-title").textContent = winners > 1 ? "🏆 平手！" : "🏆 遊戲結束";
+    document.getElementById("end-overlay").classList.remove("hidden");
+  }
+
+  document.getElementById("end-btn").addEventListener("click", showEnd);
+  document.getElementById("close-end-btn").addEventListener("click", function(){
+    document.getElementById("end-overlay").classList.add("hidden");
+  });
+
+  // ---------- restart ----------
+  document.getElementById("restart-btn").addEventListener("click", function(){
+    if(!confirm("確定要重新開始嗎？所有分數與翻牌紀錄都會清空。")) return;
+    document.getElementById("game").classList.add("hidden");
+    document.getElementById("end-overlay").classList.add("hidden");
+    document.getElementById("setup").classList.remove("hidden");
+  });
+
+})();
+</script>
+</body>
+</html>
